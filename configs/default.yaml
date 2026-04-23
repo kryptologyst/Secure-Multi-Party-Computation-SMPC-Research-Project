@@ -1,0 +1,59 @@
+project:
+  name: "Secure Multi-Party Computation"
+  version: "0.1.0"
+  description: "SMPC research and education project"
+
+data:
+  synthetic:
+    n_parties: 3
+    n_samples: 1000
+    feature_dim: 10
+    noise_level: 0.1
+  paths:
+    raw: "data/raw"
+    processed: "data/processed"
+    external: "data/external"
+
+models:
+  secret_sharing:
+    threshold: 2
+    n_shares: 3
+    field_size: 2147483647  # 2^31 - 1
+  secure_aggregation:
+    batch_size: 32
+    max_grad_norm: 1.0
+    noise_multiplier: 1.1
+  encrypted_inference:
+    poly_modulus_degree: 8192
+    coeff_mod_bit_sizes: [40, 21, 21, 21, 21, 21, 21, 40]
+
+training:
+  epochs: 100
+  learning_rate: 0.001
+  batch_size: 32
+  validation_split: 0.2
+  random_seed: 42
+
+evaluation:
+  metrics: ["accuracy", "privacy_budget", "communication_cost"]
+  cross_validation_folds: 5
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/smpc.log"
+
+device:
+  prefer_cuda: true
+  prefer_mps: true
+  fallback_cpu: true
+
+privacy:
+  epsilon: 1.0
+  delta: 1e-5
+  sensitivity: 1.0
+
+performance:
+  benchmark_iterations: 10
+  memory_profiling: true
+  timing_profiling: true
